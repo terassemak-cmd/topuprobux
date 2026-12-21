@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Top-Up Robux via WhatsApp</title>
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: #0f172a; color: #f8fafc; padding: 16px; }
+    .card {
+      max-width: 440px; margin: 0 auto; background: #1e293b;
+      border-radius: 16px; padding: 20px; border: 1px solid #334155;
+    }
+    h1 { margin: 0 0 6px; font-size: 1.35rem; }
+    p.sub { margin: 0 0 18px; color: #94a3b8; font-size: 0.9rem; }
+    label { display: block; margin: 12px 0 6px; font-size: 0.88rem; font-weight: 600; }
+    input, select {
+      width: 100%; padding: 11px 12px; border-radius: 10px;
+      border: 1px solid #475569; background: #0f172a; color: #f8fafc; font-size: 0.95rem;
+    }
+    button {
+      width: 100%; margin-top: 18px; padding: 13px; border: 0; border-radius: 12px;
+      background: #22c55e; color: #052e16; font-weight: 700; font-size: 1rem; cursor: pointer;
+    }
+    button:hover { background: #16a34a; }
+    .note { margin-top: 10px; font-size: 0.78rem; color: #cbd5e1; line-height: 1.4; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Top-Up Robux</h1>
+    <p class="sub">Isi data lalu lanjutkan konfirmasi pesanan ke WhatsApp.</p>
+
+    <label for="username">Username Roblox</label>
+    <input id="username" type="text" placeholder="Contoh: PemainHebat123" required />
+
+    <label for="paket">Pilih Paket Robux</label>
+    <select id="paket">
+      <option value="80 Robux - Rp15.000">80 Robux — Rp15.000</option>
+      <option value="400 Robux - Rp72.000">400 Robux — Rp72.000</option>
+      <option value="800 Robux - Rp140.000">800 Robux — Rp140.000</option>
+      <option value="1.700 Robux - Rp280.000">1.700 Robux — Rp280.000</option>
+      <option value="4.500 Robux - Rp700.000">4.500 Robux — Rp700.000</option>
+      <option value="10.000 Robux - Rp1.500.000">10.000 Robux — Rp1.500.000</option>
+      <option value="22.500 Robux - Rp3.200.000">22.500 Robux — Rp3.200.000</option>
+    </select>
+
+    <label for="metode">Metode Pembayaran</label>
+    <select id="metode">
+      <option value="QRIS">QRIS</option>
+      <option value="E-Wallet (DANA/OVO/GoPay)">E-Wallet (DANA / OVO / GoPay)</option>
+      <option value="Transfer Bank">Transfer Bank</option>
+    </select>
+
+    <button type="button" onclick="kirimWhatsApp()">Pesan via WhatsApp</button>
+    <div class="note">Pastikan penulisan username sudah benar sebelum mengirim pesanan.</div>
+  </div>
+
+  <script>
+    const NOMOR_WA = "6285178355683";
+
+    function kirimWhatsApp() {
+      const username = document.getElementById("username").value.trim();
+      const paket = document.getElementById("paket").value;
+      const metode = document.getElementById("metode").value;
+
+      if (!username) {
+        alert("Masukkan username Roblox terlebih dahulu.");
+        return;
+      }
+
+      const teks =
+        `Halo kak, saya mau order top-up Robux:\n` +
+        `- Username: ${username}\n` +
+        `- Paket: ${paket}\n` +
+        `- Pembayaran: ${metode}`;
+
+      const url = `https://wa.me/${NOMOR_WA}?text=${encodeURIComponent(teks)}`;
+      window.open(url, "_blank", "noopener,noreferrer");
+    }
+  </script>
+</body>
+</html>
